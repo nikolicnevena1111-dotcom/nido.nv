@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nido.nv | Gift Shop & 3D Ukrasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Lepljivi gornji deo sa tvojim logom i padajućim menijem -->
+  <nav class="sticky-header" id="stickyHeader">
+    <a href="#vrh" class="brand-logo-wrap" aria-label="nido.nv Gift Shop">
+      <img src="./slike/logo.png" alt="nido.nv Gift Shop logo" class="brand-logo-img nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+      <span class="brand-logo-fallback nav-logo-fallback">
+        <span class="logo-nv-wrap">nido.nv<span class="mini-heart" aria-hidden="true">♥</span></span>
+        <small>GIFT SHOP</small>
+      </span>
+    </a>
+
+    <div class="nav-right-wrap">
+      <a href="#konfigurator" class="nav-cta">Poruči</a>
+
+      <button type="button" class="hamburger-btn" id="menuToggleBtn" aria-label="Otvori meni" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#galerija" class="dropdown-item">Galerija radova</a>
+        <a href="#konfigurator" class="dropdown-item">Prilagodi i poruči</a>
+        <a href="./ko-smo-mi.html" class="dropdown-item">O nama</a>
+        <div class="dropdown-divider"></div>
+        <a href="https://www.instagram.com/nido.nv/" target="_blank" rel="noopener" class="dropdown-item">Instagram (@nido.nv)</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="dropdown-item">Facebook</a>
+        <div class="dropdown-divider"></div>
+        <button type="button" class="dropdown-item dropdown-admin" id="openAdminBtn">Admin / Prijava</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Uvodna sekcija -->
+  <header class="hero" id="vrh">
+    <div class="hero-card">
+      <div class="hero-logo-box">
+        <img src="./slike/logo.png" alt="nido.nv Gift Shop" class="brand-logo-img hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="brand-logo-fallback hero-logo-fallback">
+          <span class="hero-nv-wrap">nido.nv<span class="hero-mini-heart" aria-hidden="true">♥</span></span>
+          <span class="hero-gift-sub">GIFT SHOP</span>
+          <span class="hero-estd-sub">ESTD<br>2026</span>
+        </div>
+      </div>
+      <p>Tu smo da unesemo magiju u odrastanje i stvorimo uspomene koje se čuvaju celog života.</p>
+      <a href="#galerija" class="btn-primary">
+        <span>Izaberi rad</span>
+        <svg viewBox="0 0 24 24" class="svg-arrow" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sekcija: Galerija radova -->
+    <section class="section-block" id="galerija">
+      <h2>Galerija radova</h2>
+      <p class="section-subtitle">Ubaci slike u folder <code>slike/</code> (<code>slika1.jpg</code> – <code>slika5.jpg</code>) i klikni na rad za prilagođavanje</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Sekcija: Detaljni rad i konfigurator porudžbine -->
+    <section class="section-block" id="konfigurator">
+      <div class="configurator">
+        <div class="selected-work-banner">
+          <span class="work-label">IZABRANI RAD</span>
+          <h2 id="selectedWorkTitle">Slovo + figurice</h2>
+          <p id="selectedWorkDesc" class="work-desc">Dekorativno veliko slovo sa imenom, figuricama i detaljima.</p>
+        </div>
+
+        <!-- Live Preview u 2 izabrane boje -->
+        <div class="preview-box" id="previewBox">
+          <div class="preview-tag" id="previewCard">
+            <span class="preview-name" id="previewName">Dunja</span>
+            <span class="preview-meta" id="previewMeta">21.09.2026. • 51 cm • 3620 g</span>
+            <span class="preview-colors-badge" id="previewColorsBadge">Boje: Roze + Bela</span>
+          </div>
+        </div>
+
+        <form id="orderForm">
+          <div class="fields-grid">
+            <div class="form-group">
+              <label for="childName">Ime *</label>
+              <input type="text" id="childName" placeholder="Npr. Dunja" maxlength="20" required />
+            </div>
+
+            <div class="form-group">
+              <label for="birthDate">Datum *</label>
+              <input type="text" id="birthDate" placeholder="Npr. 21.09.2026." maxlength="20" required />
+            </div>
+
+            <div class="form-group">
+              <label for="birthHeight">Visina *</label>
+              <input type="text" id="birthHeight" placeholder="Npr. 51 cm" maxlength="15" required />
+            </div>
+
+            <div class="form-group">
+              <label for="birthWeight">Težina *</label>
+              <input type="text" id="birthWeight" placeholder="Npr. 3620 g" maxlength="15" required />
+            </div>
+          </div>
+
+          <!-- Paleta za Boju 1 -->
+          <div class="form-group">
+            <label>Boja 1 (iz dostupne palete): <strong id="color1Label">Roze</strong></label>
+            <div class="color-picker" id="color1Picker">
+              <button type="button" class="color-dot active" data-color="#ff85b3" data-name="Roze" title="Roze" style="background:#ff85b3;"></button>
+              <button type="button" class="color-dot" data-color="#4d94ff" data-name="Plava" title="Plava" style="background:#4d94ff;"></button>
+              <button type="button" class="color-dot" data-color="#ffd633" data-name="Žuta" title="Žuta" style="background:#ffd633;"></button>
+              <button type="button" class="color-dot" data-color="#e63946" data-name="Crvena" title="Crvena" style="background:#e63946;"></button>
+              <button type="button" class="color-dot" data-color="#ffffff" data-name="Bela" title="Bela" style="background:#ffffff;"></button>
+              <button type="button" class="color-dot" data-color="#9aa0a6" data-name="Siva" title="Siva" style="background:#9aa0a6;"></button>
+              <button type="button" class="color-dot" data-color="#2b2b2b" data-name="Crna" title="Crna" style="background:#2b2b2b;"></button>
+            </div>
+          </div>
+
+          <!-- Paleta za Boju 2 -->
+          <div class="form-group">
+            <label>Boja 2 (iz dostupne palete): <strong id="color2Label">Bela</strong></label>
+            <div class="color-picker" id="color2Picker">
+              <button type="button" class="color-dot active" data-color="#ffffff" data-name="Bela" title="Bela" style="background:#ffffff;"></button>
+              <button type="button" class="color-dot" data-color="#ff85b3" data-name="Roze" title="Roze" style="background:#ff85b3;"></button>
+              <button type="button" class="color-dot" data-color="#4d94ff" data-name="Plava" title="Plava" style="background:#4d94ff;"></button>
+              <button type="button" class="color-dot" data-color="#ffd633" data-name="Žuta" title="Žuta" style="background:#ffd633;"></button>
+              <button type="button" class="color-dot" data-color="#e63946" data-name="Crvena" title="Crvena" style="background:#e63946;"></button>
+              <button type="button" class="color-dot" data-color="#9aa0a6" data-name="Siva" title="Siva" style="background:#9aa0a6;"></button>
+              <button type="button" class="color-dot" data-color="#2b2b2b" data-name="Crna" title="Crna" style="background:#2b2b2b;"></button>
+            </div>
+          </div>
+
+          <div class="summary-bar">
+            <div>
+              <span>Cena za izabrani rad:</span>
+              <strong id="totalPrice">2.200 RSD</strong>
+            </div>
+            <button type="submit" class="btn-instagram">
+              <span>Poruči na Instagramu</span>
+              <svg viewBox="0 0 24 24" class="svg-arrow-diag" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal potvrde porudžbine -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-sticker" aria-hidden="true">
+        <svg viewBox="0 0 48 48" class="svg-sticker-lg">
+          <circle cx="24" cy="24" r="21" class="sticker-circle"/>
+          <path d="M15 24.5l6 6 12-13" class="sticker-line-bold"/>
+        </svg>
+      </div>
+      <h3>Porudžbina je kopirana!</h3>
+      <p>Tekst je spreman u klipbordu. Otvori <strong>@nido.nv</strong> na Instagramu i nalepi poruku u DM:</p>
+      <pre id="orderSummaryText"></pre>
+      <a href="https://www.instagram.com/nido.nv/" target="_blank" rel="noopener" class="btn-instagram full-width">
+        Otvori @nido.nv na Instagramu
+      </a>
+      <button type="button" class="btn-close" id="closeModal">Vrati se na stranicu</button>
+    </div>
+  </div>
+
+  <!-- Modal Login + Admin panel -->
+  <div class="modal-overlay" id="adminModalOverlay">
+    <div class="modal admin-modal">
+      <button type="button" class="modal-x" id="closeAdminModal" aria-label="Zatvori">✕</button>
+
+      <div id="loginView">
+        <span class="pill">ADMIN PRIJAVA</span>
+        <h3>Uloguj se u nido.nv admin</h3>
+        <p class="admin-hint">Podrazumevana lozinka: <code>nido2026</code></p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="adminPass">Lozinka</label>
+            <input type="password" id="adminPass" placeholder="Unesi lozinku" required />
+          </div>
+          <p class="login-error" id="loginError"></p>
+          <button type="submit" class="btn-instagram full-width">Prijavi se</button>
+        </form>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <div class="admin-top-bar">
+          <h3>nido.nv Admin</h3>
+          <button type="button" class="btn-logout" id="logoutBtn">Odjavi se</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="worksTab">Radovi</button>
+          <button type="button" class="admin-tab" data-tab="ordersTab">Porudžbine (<span id="ordersCount">0</span>)</button>
+        </div>
+
+        <div class="admin-tab-content active" id="worksTab">
+          <form id="addWorkForm" class="admin-form">
+            <h4>Dodaj novi rad u galeriju</h4>
+            <div class="form-group">
+              <label for="newWorkTitle">Naziv rada *</label>
+              <input type="text" id="newWorkTitle" placeholder="Npr. Tablica zvezdica" required />
+            </div>
+            <div class="fields-grid">
+              <div class="form-group">
+                <label for="newWorkPrice">Cena (RSD) *</label>
+                <input type="number" id="newWorkPrice" placeholder="2100" min="100" step="50" required />
+              </div>
+              <div class="form-group">
+                <label for="newWorkImg">Putanja slike</label>
+                <input type="text" id="newWorkImg" placeholder="./slike/slika6.jpg" value="./slike/slika6.jpg" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newWorkDesc">Opis rada *</label>
+              <input type="text" id="newWorkDesc" placeholder="Kratak opis modela" required />
+            </div>
+            <button type="submit" class="btn-instagram full-width">Sačuvaj novi rad</button>
+          </form>
+
+          <div class="admin-list-wrap">
+            <h4>Trenutni radovi</h4>
+            <div id="adminWorksList" class="admin-list"></div>
+          </div>
+        </div>
+
+        <div class="admin-tab-content" id="ordersTab">
+          <div id="adminOrdersList" class="admin-list"></div>
+          <button type="button" class="btn-danger-outline full-width" id="clearOrdersBtn">Obriši sve sačuvane porudžbine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kontrastni tamni futer sa tvojim logom -->
+  <footer class="dark-brand-footer">
+    <div class="dark-footer-inner">
+      <div class="dark-footer-header">
+        <a href="#vrh" class="footer-logo-link" aria-label="nido.nv">
+          <img src="./slike/logo.png" alt="nido.nv Gift Shop" class="brand-logo-img footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="brand-logo-fallback footer-logo-fallback">
+            <span class="mini-nv">nido.nv</span>
+            <small>GIFT SHOP</small>
+          </div>
+        </a>
+        <span class="dark-footer-title">nido.nv</span>
+      </div>
+
+      <p class="dark-footer-tagline">
+        Personalizovani 3D ukrasi i pokloni za dečiju sobu, izrađeni po vašoj meri.
+      </p>
+
+      <div class="dark-footer-grid">
+        <div class="dark-footer-col">
+          <h4>STRANICE</h4>
+          <ul>
+            <li><a href="#galerija">Galerija radova</a></li>
+            <li><a href="#konfigurator">Poruči ukras</a></li>
+            <li><a href="./ko-smo-mi.html">O nama</a></li>
+          </ul>
+        </div>
+
+        <div class="dark-footer-col">
+          <h4>KONTAKT</h4>
+          <ul>
+            <li><span>Niš, Srbija</span></li>
+            <li><a href="https://www.instagram.com/nido.nv/" target="_blank" rel="noopener">@nido.nv (Instagram)</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dark-footer-bottom">
+        <span>Copyright © 2026 nido.nv. Sva prava zadržana.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O nama | nido.nv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Gornja traka sa tvojim logom i padajućim menijem -->
+  <nav class="sticky-header scrolled">
+    <a href="./index.html" class="brand-logo-wrap" aria-label="nido.nv Gift Shop">
+      <img src="./slike/logo.png" alt="nido.nv Gift Shop logo" class="brand-logo-img nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+      <span class="brand-logo-fallback nav-logo-fallback">
+        <span class="logo-nv-wrap">nido.nv<span class="mini-heart" aria-hidden="true">♥</span></span>
+        <small>GIFT SHOP</small>
+      </span>
+    </a>
+
+    <div class="nav-right-wrap">
+      <a href="./index.html#konfigurator" class="nav-cta">Poruči</a>
+
+      <button type="button" class="hamburger-btn" id="menuToggleBtn" aria-label="Otvori meni" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="./index.html#galerija" class="dropdown-item">Galerija radova</a>
+        <a href="./index.html#konfigurator" class="dropdown-item">Prilagodi i poruči</a>
+        <a href="./ko-smo-mi.html" class="dropdown-item">O nama</a>
+        <div class="dropdown-divider"></div>
+        <a href="https://www.instagram.com/nido.nv/" target="_blank" rel="noopener" class="dropdown-item">Instagram (@nido.nv)</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="dropdown-item">Facebook</a>
+        <div class="dropdown-divider"></div>
+        <a href="./index.html" class="dropdown-item dropdown-admin">Početna / Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container editorial-about">
+    <div class="editorial-hero-wrap">
+      <div class="editorial-photo-box">
+        <img src="./slike/o-nama.jpg" alt="nido.nv 3D radionica i ukrasi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="editorial-photo-fallback">
+          <svg viewBox="0 0 48 48" class="svg-sticker-lg">
+            <circle cx="24" cy="24" r="21" class="sticker-circle"/>
+            <path d="M24 12l2.8 7.6L34.4 22l-7.6 2.4L24 32l-2.8-7.6L13.6 22l7.6-2.4L24 12z" class="sticker-fill"/>
+          </svg>
+          <span>Dodaj sliku: slike/o-nama.jpg</span>
+        </div>
+      </div>
+
+      <!-- Kružni bedž sa tvojim logotipom u uglu slike -->
+      <div class="floating-brand-badge" aria-label="nido.nv Gift Shop">
+        <img src="./slike/logo.png" alt="nido.nv" class="brand-logo-img badge-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="brand-logo-fallback badge-logo-fallback">
+          <span class="mini-nv">nido.nv</span>
+          <small>GIFT SHOP</small>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial-story">
+      <span class="editorial-kicker">✦ O NAMA</span>
+      <h1 class="editorial-title">O nama</h1>
+
+      <p>
+        <strong>nido.nv</strong> je nastao iz ljubavi prema detaljima, bojama i onom posebnom trenutku kada uzmeš poklon u ruke i pomisliš: <em>„Da, ovo je stvoreno baš za nas.“</em>
+      </p>
+
+      <p>
+        Ovde ne pravimo ukrase po šablonu. Svaki komad izrađujemo 3D štampom i prilagođavamo ga baš vašoj priči — bilo da su to nežni pastelni tonovi za dečiju sobu, razigrane figurice ili tablica rođenja sa imenom, datumom, visinom i težinom bebe.
+      </p>
+
+      <p>
+        Podjednako nam je važno da svaki detalj bude precizan, uredan i dugotrajan, kako bi vaše uspomene ostale sačuvane godinama.
+      </p>
+
+      <div class="editorial-cta-row">
+        <a href="./index.html#galerija" class="btn-primary">
+          <span>Pogledaj naše radove</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Kontrastni tamni futer sa tvojim logom -->
+  <footer class="dark-brand-footer">
+    <div class="dark-footer-inner">
+      <div class="dark-footer-header">
+        <a href="./index.html" class="footer-logo-link" aria-label="nido.nv">
+          <img src="./slike/logo.png" alt="nido.nv Gift Shop" class="brand-logo-img footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="brand-logo-fallback footer-logo-fallback">
+            <span class="mini-nv">nido.nv</span>
+            <small>GIFT SHOP</small>
+          </div>
+        </a>
+        <span class="dark-footer-title">nido.nv</span>
+      </div>
+
+      <p class="dark-footer-tagline">
+        Personalizovani 3D ukrasi i pokloni za dečiju sobu, izrađeni po vašoj meri.
+      </p>
+
+      <div class="dark-footer-grid">
+        <div class="dark-footer-col">
+          <h4>STRANICE</h4>
+          <ul>
+            <li><a href="./index.html#galerija">Galerija radova</a></li>
+            <li><a href="./index.html#konfigurator">Poruči ukras</a></li>
+            <li><a href="./ko-smo-mi.html">O nama</a></li>
+          </ul>
+        </div>
+
+        <div class="dark-footer-col">
+          <h4>KONTAKT</h4>
+          <ul>
+            <li><span>Niš, Srbija</span></li>
+            <li><a href="https://www.instagram.com/nido.nv/" target="_blank" rel="noopener">@nido.nv (Instagram)</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dark-footer-bottom">
+        <span>Copyright © 2026 nido.nv. Sva prava zadržana.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
